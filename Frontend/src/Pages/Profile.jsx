@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-
-const API_BASE =  "http://localhost:5000/api";
+import { API_BASE_URL as API_BASE } from "../config";
 
 const Profile = () => {
   const navigate = useNavigate();

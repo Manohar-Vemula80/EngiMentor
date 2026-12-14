@@ -34,6 +34,7 @@ function App() {
         <Route path="/project/:projectId/overview" element={<ProjectOverview />} />
         {/* optional aliases */}
         <Route path="/project/:projectId" element={<ProjectOverview />} />
+        
 
         {/* ✅ Protected Collaboration route */}
         <Route

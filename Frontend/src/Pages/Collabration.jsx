@@ -2,10 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import axios from "axios";
 import { io } from "socket.io-client";
-
-// --- Constants & Helpers ---
-const API_BASE_URL = "http://localhost:5000/api";
-// const SOCKET_SERVER_URL = "http://localhost:5000"; // Already used inline
+import { API_BASE_URL, SOCKET_URL } from "../config";
 
 const getAuthToken = () => localStorage.getItem("authToken");
 const getUser = () => {
@@ -156,7 +153,7 @@ project?._id || project?.id || project?.projectId || projectIdFromQP || paramRoo
     const rawToken = token?.startsWith?.("Bearer ") ? token.split(" ")[1] : token;
     console.log("Collaboration: connecting socket, roomId:", roomId, "haveToken:", !!rawToken);
 
-    const socket = io("http://localhost:5000", { auth: { token: rawToken } });
+    const socket = io(SOCKET_URL, { auth: { token: rawToken } });
     socketRef.current = socket;
 
     socket.on("connect", () => {

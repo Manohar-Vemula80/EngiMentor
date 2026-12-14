@@ -5,8 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github.css";
-
-const API_BASE = "http://localhost:5000/api";
+import { API_BASE_URL as API_BASE } from "../config";
 
 // Simple excerpt helper
 const excerpt = (text = "", n = 200) =>

@@ -29,7 +29,7 @@ app.use("/uploads", express.static("uploads"));
 // Mount routers
 // app.use("/api/auth", userRoutes);
 app.use("/api/projects", projectRoutes);
-app.use("/api/ai", require("./Router/ai"));
+app.use("/api/ai", aiRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/progress", progressRoutes);
 app.use("/api/users", require("./Router/User"));

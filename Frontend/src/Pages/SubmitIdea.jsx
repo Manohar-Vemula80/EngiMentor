@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_BASE_URL } from "../config";
 
 const SubmitIdea = () => {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ const SubmitIdea = () => {
       // 1. Save project idea to your backend
       console.log('Sending Data:', formData);
       const res = await axios.post(
-        "http://localhost:5000/api/projects/create",
+        `${API_BASE_URL}/projects/create`,
         formData,
         {
           headers: {

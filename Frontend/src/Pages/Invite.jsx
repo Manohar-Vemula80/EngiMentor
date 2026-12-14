@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
+import { API_BASE_URL } from "../config";
 
 const Invite = () => {
   const { token } = useParams();
@@ -17,7 +18,7 @@ const Invite = () => {
       try {
         // ✅ Call the correct backend verification endpoint
         const res = await axios.get(
-          `http://localhost:5000/api/chat/verify/${encodeURIComponent(token)}`
+          `${API_BASE_URL}/chat/verify/${encodeURIComponent(token)}`
         );
 
         const { roomId, inviteEmail, projectId } = res.data;
